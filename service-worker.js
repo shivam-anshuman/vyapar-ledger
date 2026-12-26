@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "vyapar-ledger-v2";
+const CACHE_NAME = "vyapar-ledger-v3";
 
 const APP_FILES = [
     "./",
