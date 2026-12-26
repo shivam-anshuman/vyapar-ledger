@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "Vyapar Ledger",
+  "short_name": "Vyapar",
+  "description": "Simple customer credit and payment ledger",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7F5",
+  "theme_color": "#123B32",
+  "icons": [
+    {
+      "src": "./icons/vyapar-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

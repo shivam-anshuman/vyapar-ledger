@@ -1,0 +1,574 @@
+
+/* ===== BASIC RESET ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F4F7F5;
+    color: #1F2937;
+    min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+
+header {
+    background: #123B32;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+header button {
+    background: white;
+    color: #123B32;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ===== MAIN CONTAINER ===== */
+
+main {
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+}
+
+/* ===== DASHBOARD ===== */
+
+.dashboard {
+    background: #123B32;
+    color: white;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.dashboard h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.dashboard p {
+    color: #C6D8D1;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.dashboard h1 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* ===== ACTION BUTTONS ===== */
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.actions button {
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#add-customer {
+    background: #16845B;
+    color: white;
+}
+
+#view-customers {
+    background: white;
+    color: #123B32;
+    border: 1px solid #DCE5DF;
+}
+
+/* ===== CUSTOMER SECTION ===== */
+
+section h3 {
+    margin-bottom: 15px;
+}
+
+#customer-list {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    color: #64748B;
+    text-align: center;
+    border: 1px solid #E5EAE6;
+}
+
+/* ===== BUTTON INTERACTIONS ===== */
+
+button {
+    transition: 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* ===== SMALL SCREENS ===== */
+
+@media (max-width: 400px) {
+    main {
+        padding: 14px;
+    }
+
+    .dashboard h1 {
+        font-size: 28px;
+    }
+
+    header h2 {
+        font-size: 18px;
+    }
+}
+
+/* CUSTOMER FORM */
+
+.form-container {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-top: 20px;
+    border: 1px solid #E5EAE6;
+}
+
+.form-container[hidden] {
+    display: none;
+}
+
+.form-container h3 {
+    color: #123B32;
+    margin-bottom: 20px;
+}
+
+.form-container label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-container input:focus {
+    border-color: #16845B;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 16px;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#save-customer {
+    background: #16845B;
+    color: white;
+}
+
+#cancel-customer {
+    background: #E5E7EB;
+    color: #333;
+}
+
+/* CUSTOMER LEDGER */
+
+.ledger-panel {
+    background: #F4F7F5;
+    margin-top: 20px;
+}
+
+.ledger-panel[hidden] {
+    display: none;
+}
+
+#back-to-customers {
+    padding: 10px 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.ledger-header {
+    background: #123B32;
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.ledger-header p {
+    margin-top: 12px;
+    color: #C6D8D1;
+}
+
+.ledger-header h1 {
+    font-size: 32px;
+    margin-top: 8px;
+}
+
+.ledger-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.ledger-summary div {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.ledger-summary p {
+    color: #64748B;
+    font-size: 13px;
+}
+
+.ledger-summary h3 {
+    margin-top: 8px;
+}
+
+.ledger-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.ledger-actions button {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#add-credit {
+    background: #16845B;
+    color: white;
+}
+
+#add-payment {
+    background: white;
+    color: #123B32;
+    border: 1px solid #ddd;
+}
+
+#transaction-list {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.customer-card {
+    background: white;
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1px solid #E5EAE6;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.customer-card h4 {
+    color: #123B32;
+    margin-bottom: 6px;
+}
+
+.customer-card p {
+    color: #64748B;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.transaction-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #E5EAE6;
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.credit-amount {
+    color: #B45309;
+    font-weight: bold;
+}
+
+.payment-amount {
+    color: #16845B;
+    font-weight: bold;
+}
+.search-container {
+    margin: 15px 0;
+}
+
+#customer-search {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    background: white;
+}
+
+#customer-search:focus {
+    border-color: #123B32;
+    box-shadow: 0 0 0 2px rgba(18, 59, 50, 0.1);
+}
+
+/* =================================
+   VYAPAR LEDGER - MOBILE UPGRADE
+================================= */
+
+/* Better mobile experience */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Header */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+header h2 {
+    letter-spacing: 0.3px;
+}
+
+/* Main layout */
+
+main {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px 16px 40px;
+}
+
+/* Dashboard */
+
+.dashboard {
+    padding: 25px 22px;
+    border-radius: 18px;
+}
+
+.dashboard h1 {
+    font-size: clamp(28px, 8vw, 36px);
+    letter-spacing: -0.5px;
+}
+
+/* Buttons */
+
+button {
+    min-height: 48px;
+    touch-action: manipulation;
+    font-family: inherit;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Search */
+
+.search-container {
+    margin: 18px 0;
+}
+
+#customer-search {
+    min-height: 52px;
+    padding: 15px;
+    border: 1px solid #DCE5DF;
+    border-radius: 12px;
+    font-size: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+/* Customer cards */
+
+.customer-card {
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    border: 1px solid #E5EAE6;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.customer-card:active {
+    background: #F0F7F3;
+    border-color: #16845B;
+}
+
+.customer-card h4 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.customer-card p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Forms */
+
+.form-container {
+    padding: 22px 18px;
+    border-radius: 16px;
+}
+
+.form-container input {
+    min-height: 50px;
+    font-size: 16px;
+}
+
+/* Ledger */
+
+.ledger-header {
+    padding: 24px 20px;
+    border-radius: 17px;
+}
+
+.ledger-header h1 {
+    font-size: clamp(27px, 7vw, 34px);
+}
+
+/* Summary cards */
+
+.ledger-summary {
+    gap: 10px;
+}
+
+.ledger-summary div {
+    padding: 16px 12px;
+    border-radius: 14px;
+    min-width: 0;
+}
+
+.ledger-summary h3 {
+    font-size: clamp(15px, 4vw, 20px);
+    overflow-wrap: anywhere;
+}
+
+/* Transaction history */
+
+#transaction-list {
+    padding: 16px;
+    border-radius: 14px;
+}
+
+.transaction-item {
+    padding: 16px 4px;
+    line-height: 1.6;
+}
+
+.transaction-item small {
+    display: block;
+    color: #64748B;
+    margin-top: 5px;
+}
+
+/* Better focus for accessibility */
+
+input:focus-visible,
+button:focus-visible {
+    outline: 2px solid #16845B;
+    outline-offset: 3px;
+}
+
+/* Small Android screens */
+
+@media (max-width: 380px) {
+
+    header {
+        padding: 15px;
+    }
+
+    header h2 {
+        font-size: 17px;
+    }
+
+    main {
+        padding: 15px 12px 30px;
+    }
+
+    .dashboard {
+        padding: 20px 17px;
+    }
+
+    .ledger-summary div {
+        padding: 13px 10px;
+    }
+
+    .customer-card {
+        padding: 15px;
+    }
+}
+
+/* Larger screens */
+
+@media (min-width: 700px) {
+
+    main {
+        max-width: 650px;
+        padding-top: 30px;
+    }
+
+}

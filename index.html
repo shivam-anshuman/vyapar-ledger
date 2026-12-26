@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#123B32">
+
+    <title>Vyapar Ledger</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123B32">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <h2 id="app-title">Vyapar Ledger</h2>
+
+        <button id="language-btn">
+            हिंदी
+        </button>
+
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main>
+
+        <!-- OUTSTANDING BALANCE -->
+        <section class="dashboard">
+
+            <h3 id="welcome">Welcome, Shop Owner!</h3>
+
+            <p id="outstanding-label">
+                Total Outstanding (कुल उधार)
+            </p>
+
+            <h1 id="total-outstanding">₹0</h1>
+
+        </section>
+
+
+        <!-- ACTION BUTTONS -->
+        <section class="actions">
+
+            <button id="add-customer">
+                + Add Customer (ग्राहक जोड़ें)
+            </button>
+
+            <button id="view-customers">
+                View Customers (ग्राहक देखें)
+            </button>
+
+        </section>
+
+
+        <!-- CUSTOMER LIST -->
+       <section id="customer-section">
+
+    <h3 id="customer-heading">Customers</h3>
+
+    <!-- CUSTOMER SEARCH -->
+    <div class="search-container">
+        <input
+            type="search"
+            id="customer-search"
+            placeholder="Search by name or phone..."
+            autocomplete="off"
+        >
+    </div>
+
+    <div id="customer-list"></div>
+
+</section>
+
+<!-- ADD CUSTOMER FORM -->
+
+<section id="customer-form" class="form-container" hidden>
+
+    <h3>Add New Customer</h3>
+
+    <label for="customer-name">Customer Name / ग्राहक का नाम</label>
+    <input type="text" id="customer-name"
+           placeholder="Enter customer name">
+
+    <label for="customer-phone">Mobile Number / मोबाइल नंबर</label>
+    <input type="tel" id="customer-phone"
+           placeholder="Enter mobile number">
+
+    <label for="customer-address">Address / पता</label>
+    <input type="text" id="customer-address"
+           placeholder="Enter address">
+
+    <label for="opening-balance">
+        Opening Balance / पुराना बकाया (₹)
+    </label>
+    <input type="number" id="opening-balance"
+           placeholder="0" min="0" step="0.01">
+
+    <button id="save-customer">Save Customer</button>
+
+    <button id="cancel-customer">Cancel</button>
+
+</section>
+
+<!-- CUSTOMER LEDGER PANEL -->
+
+<section id="ledger-panel" class="ledger-panel" hidden>
+
+    <button id="back-to-customers">← Back to Customers</button>
+
+    <div class="ledger-header">
+
+        <h2 id="ledger-customer-name">Customer Name</h2>
+
+        <p id="ledger-customer-phone"></p>
+
+        <p>Total Outstanding / कुल बकाया</p>
+
+        <h1 id="ledger-balance">₹0</h1>
+
+    </div>
+
+    <div class="ledger-summary">
+
+        <div>
+            <p>Total Credit</p>
+            <h3 id="total-credit">₹0</h3>
+        </div>
+
+        <div>
+            <p>Total Payments</p>
+            <h3 id="total-payments">₹0</h3>
+        </div>
+
+    </div>
+
+    <div class="ledger-actions">
+
+        <button id="add-credit">+ Add Credit Sale</button>
+
+        <button id="add-payment">Record Payment</button>
+
+    </div>
+
+    <div id="transaction-form" class="form-container" hidden>
+
+        <h3 id="transaction-heading">New Transaction</h3>
+
+        <label for="transaction-amount">Amount (₹)</label>
+
+        <input
+            type="number"
+            id="transaction-amount"
+            min="0.01"
+            step="0.01"
+            placeholder="Enter amount"
+        >
+
+        <label for="transaction-note">Description / विवरण</label>
+
+        <input
+            type="text"
+            id="transaction-note"
+            placeholder="Enter details"
+        >
+
+        <button id="save-transaction">Save Transaction</button>
+
+        <button id="cancel-transaction">Cancel</button>
+
+    </div>
+
+    <h3>Transaction History / लेन-देन</h3>
+
+    <div id="transaction-list">
+        No transactions yet.
+    </div>
+
+</section>
+
+
+
+    </main>
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/database.js"></script>
+    <script src="js/ledger.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
+<script>
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => {
+                console.log("Vyapar Ledger is ready for offline use.");
+            })
+            .catch(error => {
+                console.error("Service Worker Error:", error);
+            });
+
+    });
+
+}
+</script>
